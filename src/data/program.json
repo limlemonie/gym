@@ -1,0 +1,124 @@
+{
+  "name": "6-Day Push / Pull / Legs",
+  "goal": "Fat loss + muscle gain",
+  "units": "kg",
+  "schedule": {
+    "mon": "push",
+    "tue": "pull",
+    "wed": "legs",
+    "thu": "push",
+    "fri": "pull",
+    "sat": "legs",
+    "sun": "rest"
+  },
+  "workouts": {
+    "push": {
+      "name": "Push",
+      "focus": "Chest, shoulders, triceps",
+      "warmup": {
+        "minutes": 5,
+        "items": [
+          "2–3 min light cardio (bike, rower or incline walk)",
+          "Arm circles – 10 forward, 10 back",
+          "Band pull-aparts × 15",
+          "Push-up to downward dog × 8",
+          "Light warm-up set of the first exercise"
+        ]
+      },
+      "cooldown": {
+        "minutes": 5,
+        "items": [
+          "Doorway chest stretch – 30 s each side",
+          "Cross-body shoulder stretch – 30 s each side",
+          "Overhead triceps stretch – 30 s each side",
+          "Child's pose with arms reaching – 45 s"
+        ]
+      },
+      "exercises": [
+        { "id": "incline-db-press", "name": "Incline dumbbell press", "sets": 4, "reps": "8-12", "rest": 90 },
+        { "id": "flat-chest-press", "name": "Flat barbell or machine chest press", "sets": 3, "reps": "8-12", "rest": 90 },
+        { "id": "seated-db-shoulder-press", "name": "Seated dumbbell shoulder press", "sets": 3, "reps": "10-12", "rest": 90 },
+        { "id": "cable-fly", "name": "Cable fly or pec deck", "sets": 3, "reps": "12-15", "rest": 60 },
+        { "id": "lateral-raise", "name": "Lateral raises", "sets": 4, "reps": "12-15", "rest": 45 },
+        { "id": "triceps-rope-pushdown", "name": "Triceps rope pushdown", "sets": 3, "reps": "12-15", "rest": 60 },
+        { "id": "overhead-triceps-ext", "name": "Overhead triceps extension", "sets": 3, "reps": "12-15", "rest": 60 }
+      ]
+    },
+    "pull": {
+      "name": "Pull",
+      "focus": "Back, biceps, rear delts",
+      "warmup": {
+        "minutes": 5,
+        "items": [
+          "2–3 min light cardio (rower or bike)",
+          "Cat-cow × 8",
+          "Thoracic rotations – 8 each side",
+          "Scapular pulls or band pull-aparts × 12",
+          "Light warm-up set of lat pulldown"
+        ]
+      },
+      "cooldown": {
+        "minutes": 5,
+        "items": [
+          "Kneeling lat stretch on bench – 30 s each side",
+          "Upper-back stretch (hug & round) – 30 s",
+          "Biceps wall stretch – 30 s each side",
+          "Neck side stretch – 20 s each side"
+        ]
+      },
+      "exercises": [
+        { "id": "lat-pulldown-wide", "name": "Lat pulldown (wide grip)", "sets": 4, "reps": "8-12", "rest": 90 },
+        { "id": "seated-cable-row", "name": "Seated cable row", "sets": 4, "reps": "8-12", "rest": 90 },
+        { "id": "one-arm-db-row", "name": "One-arm dumbbell row", "sets": 3, "reps": "10-12", "repsNote": "each side", "rest": 60 },
+        { "id": "straight-arm-pulldown", "name": "Straight-arm pulldown", "sets": 3, "reps": "12-15", "rest": 60 },
+        { "id": "face-pull", "name": "Face pulls", "sets": 3, "reps": "15", "rest": 45 },
+        { "id": "db-ez-curl", "name": "Dumbbell or EZ-bar curl", "sets": 3, "reps": "10-12", "rest": 60 },
+        { "id": "hammer-curl", "name": "Hammer curl", "sets": 3, "reps": "12-15", "rest": 60 }
+      ]
+    },
+    "legs": {
+      "name": "Legs + Glutes",
+      "focus": "Quads, hamstrings, glutes, calves",
+      "warmup": {
+        "minutes": 5,
+        "items": [
+          "2–3 min light cardio (bike or incline walk)",
+          "Leg swings – 10 front/back, 10 side each leg",
+          "Bodyweight squats × 12",
+          "Glute bridges × 12",
+          "Walking lunges with rotation × 6 each leg"
+        ]
+      },
+      "cooldown": {
+        "minutes": 5,
+        "items": [
+          "Standing quad stretch – 30 s each side",
+          "Hamstring stretch – 30 s each side",
+          "Figure-4 / pigeon glute stretch – 30 s each side",
+          "Kneeling hip-flexor stretch – 30 s each side",
+          "Calf stretch on wall – 30 s each side"
+        ]
+      },
+      "exercises": [
+        { "id": "squat", "name": "Squat (barbell or goblet)", "sets": 4, "reps": "10-12", "rest": 90 },
+        { "id": "romanian-deadlift", "name": "Romanian deadlift", "sets": 4, "reps": "10-12", "rest": 90 },
+        { "id": "leg-press", "name": "Leg press", "sets": 3, "reps": "12-15", "rest": 60 },
+        { "id": "walking-lunge", "name": "Walking lunges", "sets": 3, "reps": "12", "repsNote": "each leg", "rest": 60 },
+        { "id": "hip-thrust", "name": "Hip thrust (barbell or machine)", "sets": 4, "reps": "12-15", "rest": 90 },
+        { "id": "leg-curl", "name": "Leg curl (machine)", "sets": 3, "reps": "12-15", "rest": 60 },
+        { "id": "calf-raise", "name": "Calf raises", "sets": 3, "reps": "15-20", "rest": 45 }
+      ]
+    },
+    "rest": {
+      "name": "Rest",
+      "type": "rest",
+      "focus": "Recovery day",
+      "suggestions": [
+        { "title": "Easy walk", "detail": "30–45 min at a conversational pace. Aim for 8–10k steps today." },
+        { "title": "10-min full-body stretch", "detail": "Hip-flexor, hamstring, chest, lat and calf stretches – 30–45 s each." },
+        { "title": "Foam roll (optional)", "detail": "Quads, glutes, upper back – 1 min per area, slow and easy." },
+        { "title": "Recovery basics", "detail": "7–9 h sleep, 2–3 L water, hit your protein target." }
+      ]
+    }
+  }
+}
