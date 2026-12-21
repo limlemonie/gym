@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import program from './data/program.json';
 import { STORAGE_KEYS, toISODate, todayKey, useSessions, useStoredState } from './lib/store.js';
 import { useRestTimer } from './lib/timer.js';
+import { useCloudSync } from './lib/sync.js';
 import DaySwitcher from './components/DaySwitcher.jsx';
 import WorkoutView from './components/WorkoutView.jsx';
 import RestDay from './components/RestDay.jsx';
@@ -45,6 +46,7 @@ export default function App() {
   const [settings, setSettings] = useStoredState(STORAGE_KEYS.settings, DEFAULT_SETTINGS);
   const { sessions, setSessions, updateSession } = useSessions();
   const timer = useRestTimer(settings);
+  const cloud = useCloudSync(sessions, setSessions);
 
   // Jump back to today's workout when the date rolls over.
   useEffect(() => setSelectedDay(todayKey(today)), [todayISO]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -131,6 +133,7 @@ export default function App() {
             setSettings={setSettings}
             sessions={sessions}
             setSessions={setSessions}
+            cloud={cloud}
           />
         )}
       </main>

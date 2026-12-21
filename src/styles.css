@@ -551,3 +551,29 @@ code { font-size: 0.9em; background: var(--surface-2); padding: 1px 5px; border-
 @media (forced-colors: active) {
   .set-check.is-done, .check-row.is-checked .box { border: 2px solid CanvasText; }
 }
+
+/* ---------- Cloud sync ---------- */
+.field { display: flex; flex-direction: column; gap: 4px; }
+.text-input {
+  margin-top: 4px;
+  height: 46px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  padding: 0 14px;
+}
+.text-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.notice-error { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.sync-status { display: flex; align-items: center; gap: 12px; }
+.sync-status > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.sync-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--text-2); }
+.sync-dot.is-ok { background: #5BD6A5; }
+.sync-dot.is-syncing { background: var(--accent); animation: pulse-dot 1s ease infinite; }
+.sync-dot.is-offline { background: var(--accent-2); }
+.sync-dot.is-error { background: var(--danger); }
+@keyframes pulse-dot { 50% { opacity: 0.35; } }

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { toISODate } from '../lib/store.js';
+import CloudSync from './CloudSync.jsx';
 
 function Toggle({ label, desc, checked, onChange }) {
   return (
@@ -13,7 +14,7 @@ function Toggle({ label, desc, checked, onChange }) {
   );
 }
 
-export default function SettingsView({ settings, setSettings, sessions, setSessions }) {
+export default function SettingsView({ settings, setSettings, sessions, setSessions, cloud }) {
   const fileRef = useRef(null);
   const [message, setMessage] = useState('');
   const [armDelete, setArmDelete] = useState(false);
@@ -95,10 +96,15 @@ export default function SettingsView({ settings, setSettings, sessions, setSessi
         )}
       </div>
 
+      <h2 className="section-title">Cloud sync</h2>
+      <CloudSync cloud={cloud} />
+
       <h2 className="section-title">Your data</h2>
       <div className="card stack">
         <p className="muted small">
-          Everything is stored on this device only. Export a backup now and then – clearing browser data deletes it.
+          {cloud.enabled
+            ? 'Saved on this device and synced to your Neon database.'
+            : 'Everything is stored on this device only. Export a backup now and then – clearing browser data deletes it.'}
         </p>
         <div className="btn-row">
           <button className="btn" onClick={exportData}>Export backup</button>
@@ -114,18 +120,26 @@ export default function SettingsView({ settings, setSettings, sessions, setSessi
         </div>
         <button
           className="btn btn-danger"
-          onClick={() => {
+          onClick={async () => {
             if (!armDelete) {
               setArmDelete(true);
               setTimeout(() => setArmDelete(false), 4000);
               return;
             }
             setArmDelete(false);
+            if (cloud.enabled) {
+              try {
+                await cloud.wipeRemote();
+              } catch (err) {
+                setMessage(`Couldn’t delete from the cloud (${err.message}). Nothing was deleted.`);
+                return;
+              }
+            }
             setSessions({});
-            setMessage('All workout data deleted.');
+            setMessage(cloud.enabled ? 'All workout data deleted here and in the cloud.' : 'All workout data deleted.');
           }}
         >
-          {armDelete ? 'Tap again to delete everything' : 'Delete all data'}
+          {armDelete ? 'Tap again to delete everything' : cloud.enabled ? 'Delete all data (this device + cloud)' : 'Delete all data'}
         </button>
         {message && <p className="notice">{message}</p>}
       </div>

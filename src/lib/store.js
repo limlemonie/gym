@@ -89,7 +89,9 @@ export function useSessions() {
         const id = sessionId(date, workoutId);
         const current = prev[id] ?? { date, workoutId, sets: {}, warmup: {}, cooldown: {} };
         const next = updater(structuredClone(current));
-        return { ...prev, [id]: { ...next, updatedAt: Date.now() } };
+        // Strictly increasing, so every edit is seen as newer by cloud sync.
+        const updatedAt = Math.max(Date.now(), (current.updatedAt ?? 0) + 1);
+        return { ...prev, [id]: { ...next, date, workoutId, updatedAt } };
       });
     },
     [setSessions],
