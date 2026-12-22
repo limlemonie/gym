@@ -12,6 +12,10 @@ const PATHS = {
   flame: 'M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4 3 7 7 7Z',
   star: 'M12 2.5l2.7 6 6.6.6-5 4.4 1.5 6.5L12 16.6 6.2 20l1.5-6.5-5-4.4 6.6-.6Z',
   snow: 'M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9',
+  down: 'M12 5v14M5 12l7 7 7-7',
+  plus: 'M12 5v14M5 12h14',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  edit: 'M4 20h4L19 9l-4-4L4 16v4ZM14 6l4 4',
 };
 
 export function Icon({ name, size = 22, className = '', strokeWidth = 2 }) {

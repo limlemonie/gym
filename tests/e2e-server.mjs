@@ -9,6 +9,7 @@ const pg = await useTestDb();
 const routes = {
   '/api/sessions': (await import('../api/sessions.js')).default,
   '/api/health': (await import('../api/health.js')).default,
+  '/api/program': (await import('../api/program.js')).default,
 };
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',

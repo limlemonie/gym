@@ -1,7 +1,8 @@
 import { DAY_KEYS } from '../lib/store.js';
 import Mascot from './Mascot.jsx';
+import { Icon } from './Icon.jsx';
 
-export default function RestDay({ workout, program, today }) {
+export default function RestDay({ workout, program, today, onEdit }) {
   const tomorrowKey = DAY_KEYS[(today.getDay() + 1) % 7];
   const next = program.workouts[program.schedule[tomorrowKey]];
 
@@ -32,6 +33,10 @@ export default function RestDay({ workout, program, today }) {
           <span className="muted">Up next:</span> <strong>{next.name}</strong> – {next.focus}
         </p>
       )}
+
+      <button type="button" className="btn btn-ghost btn-block edit-plan-btn" onClick={onEdit}>
+        <Icon name="edit" size={18} /> Edit plan
+      </button>
     </section>
   );
 }

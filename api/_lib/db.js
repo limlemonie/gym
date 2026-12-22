@@ -7,6 +7,7 @@ import { neon } from '@neondatabase/serverless';
  * workout_sessions: one row per day + workout ("2026-12-21|push").
  * set_logs:         one row per set, so you can query your lifts with SQL.
  * sync_meta:        bookkeeping for "delete all data".
+ * app_program:      the training plan as edited in the app (one row).
  */
 export const SCHEMA = [
   `create sequence if not exists sync_seq`,
@@ -31,6 +32,11 @@ export const SCHEMA = [
    )`,
   `create index if not exists set_logs_exercise_idx on set_logs (exercise_id)`,
   `create table if not exists sync_meta (key text primary key, value bigint not null)`,
+  `create table if not exists app_program (
+     id          int primary key default 1 check (id = 1),
+     data        jsonb not null,
+     updated_at  bigint not null
+   )`,
 ];
 
 /**

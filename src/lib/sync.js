@@ -12,7 +12,7 @@ import { sessionId, useStoredState } from './store.js';
  * online or the app comes to the foreground, and every minute while open.
  */
 const SYNC_KEY = 'wt.sync.v1';
-const EMPTY = { server: '', passcode: '', cursor: 0, synced: {}, wipeSeen: 0, lastSyncAt: null };
+const EMPTY = { server: '', passcode: '', cursor: 0, synced: {}, wipeSeen: 0, programSynced: 0, lastSyncAt: null };
 const PUSH_CHUNK = 100;
 
 const apiUrl = (server, path) => `${(server || '').replace(/\/+$/, '')}/api/${path}`;
@@ -67,18 +67,25 @@ function dropWiped(local, wipedAt) {
   return next;
 }
 
-export function useCloudSync(sessions, setSessions) {
+/**
+ * @param plan  { program, programUpdatedAt, applyRemote } from useProgram():
+ *              the edited training plan syncs too (newest edit wins).
+ */
+export function useCloudSync(sessions, setSessions, plan) {
   const [config, setConfig] = useStoredState(SYNC_KEY, EMPTY);
   const [state, setState] = useState({ phase: 'idle', error: null });
   const sessionsRef = useRef(sessions);
+  const planRef = useRef(plan);
   const configRef = useRef(config);
   const running = useRef(null);
   sessionsRef.current = sessions;
+  planRef.current = plan;
   configRef.current = config;
 
   const enabled = !!config.passcode;
+  const programDirty = plan.programUpdatedAt > 0 && plan.programUpdatedAt !== config.programSynced;
   const pending = enabled
-    ? Object.entries(sessions).filter(([id, s]) => config.synced?.[id] !== s.updatedAt).length
+    ? Object.entries(sessions).filter(([id, s]) => config.synced?.[id] !== s.updatedAt).length + (programDirty ? 1 : 0)
     : 0;
 
   const syncNow = useCallback(async () => {
@@ -137,11 +144,28 @@ export function useCloudSync(sessions, setSessions) {
           for (const [id, s] of chunk) cfg.synced[id] = s.updatedAt;
         }
 
+        // 3. The training plan: take the server's if newer, else send ours.
+        const remotePlan = await api(cfg, 'program');
+        const { program, programUpdatedAt, applyRemote } = planRef.current;
+        if (remotePlan.updatedAt > programUpdatedAt) {
+          applyRemote(remotePlan);
+          cfg.programSynced = remotePlan.updatedAt;
+        } else if (programUpdatedAt > remotePlan.updatedAt) {
+          await api(cfg, 'program', { method: 'PUT', body: { program, updatedAt: programUpdatedAt } });
+          cfg.programSynced = programUpdatedAt;
+        } else {
+          cfg.programSynced = programUpdatedAt;
+        }
+
         cfg.lastSyncAt = Date.now();
         setConfig((c) => (c.passcode === cfg.passcode ? { ...c, ...cfg } : c));
         setState({ phase: 'ok', error: null });
       } catch (err) {
-        setConfig((c) => (c.passcode === cfg.passcode ? { ...c, cursor: cfg.cursor, synced: cfg.synced, wipeSeen: cfg.wipeSeen } : c));
+        setConfig((c) =>
+          c.passcode === cfg.passcode
+            ? { ...c, cursor: cfg.cursor, synced: cfg.synced, wipeSeen: cfg.wipeSeen, programSynced: cfg.programSynced }
+            : c,
+        );
         setState({ phase: err.offline ? 'offline' : 'error', error: err.message });
       } finally {
         running.current = null;
@@ -183,7 +207,7 @@ export function useCloudSync(sessions, setSessions) {
     if (!enabled || !pending) return undefined;
     const t = setTimeout(syncNow, 3000);
     return () => clearTimeout(t);
-  }, [enabled, pending, sessions, syncNow]);
+  }, [enabled, pending, sessions, plan.programUpdatedAt, syncNow]);
 
   useEffect(() => {
     if (!enabled) return undefined;

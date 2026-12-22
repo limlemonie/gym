@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import program from './data/program.json';
 import { STORAGE_KEYS, toISODate, todayKey, useSessions, useStoredState } from './lib/store.js';
 import { useRestTimer } from './lib/timer.js';
 import { useCloudSync } from './lib/sync.js';
+import { useProgram } from './lib/program.js';
 import DaySwitcher from './components/DaySwitcher.jsx';
 import WorkoutView from './components/WorkoutView.jsx';
 import RestDay from './components/RestDay.jsx';
@@ -10,6 +10,7 @@ import RestTimer from './components/RestTimer.jsx';
 import HistorySheet from './components/HistorySheet.jsx';
 import ProgressView from './components/ProgressView.jsx';
 import SettingsView from './components/SettingsView.jsx';
+import PlanEditor from './components/PlanEditor.jsx';
 import { Icon } from './components/Icon.jsx';
 import Mascot from './components/Mascot.jsx';
 
@@ -46,7 +47,10 @@ export default function App() {
   const [settings, setSettings] = useStoredState(STORAGE_KEYS.settings, DEFAULT_SETTINGS);
   const { sessions, setSessions, updateSession } = useSessions();
   const timer = useRestTimer(settings);
-  const cloud = useCloudSync(sessions, setSessions);
+  const plan = useProgram();
+  const { program } = plan;
+  const cloud = useCloudSync(sessions, setSessions, plan);
+  const [editing, setEditing] = useState(null); // null, 'week' or a workout id
 
   // Jump back to today's workout when the date rolls over.
   useEffect(() => setSelectedDay(todayKey(today)), [todayISO]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -66,7 +70,7 @@ export default function App() {
       for (const ex of w.exercises ?? []) map[ex.id] ??= { ...ex, workoutId: wid };
     }
     return map;
-  }, []);
+  }, [program]);
 
   return (
     <div className="app">
@@ -104,7 +108,7 @@ export default function App() {
               onSelect={setSelectedDay}
             />
             {workout?.type === 'rest' ? (
-              <RestDay workout={workout} program={program} today={today} />
+              <RestDay workout={workout} program={program} today={today} onEdit={() => setEditing('week')} />
             ) : workout ? (
               <WorkoutView
                 key={`${todayISO}|${workoutId}`}
@@ -116,6 +120,7 @@ export default function App() {
                 updateSession={updateSession}
                 onStartRest={timer.start}
                 onOpenHistory={setHistoryFor}
+                onEdit={() => setEditing(workoutId)}
               />
             ) : (
               <p className="empty">No workout configured for this day.</p>
@@ -134,6 +139,8 @@ export default function App() {
             sessions={sessions}
             setSessions={setSessions}
             cloud={cloud}
+            onEditPlan={() => setEditing('week')}
+            planIsCustom={plan.isCustom}
           />
         )}
       </main>
@@ -159,6 +166,17 @@ export default function App() {
           </button>
         ))}
       </nav>
+
+      {editing && (
+        <PlanEditor
+          program={program}
+          isCustom={plan.isCustom}
+          initialTab={editing}
+          onSave={plan.saveProgram}
+          onReset={plan.resetProgram}
+          onClose={() => setEditing(null)}
+        />
+      )}
 
       {historyFor && exerciseIndex[historyFor] && (
         <HistorySheet

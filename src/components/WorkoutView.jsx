@@ -21,6 +21,7 @@ export default function WorkoutView({
   updateSession,
   onStartRest,
   onOpenHistory,
+  onEdit,
 }) {
   const onSetDone = (ex, setIndex) => {
     const exIndex = workout.exercises.findIndex((e) => e.id === ex.id);
@@ -133,6 +134,9 @@ export default function WorkoutView({
         checked={session?.cooldown ?? {}}
         onToggle={toggleList('cooldown')}
       />
+      <button type="button" className="btn btn-ghost btn-block edit-plan-btn" onClick={onEdit}>
+        <Icon name="edit" size={18} /> Edit this workout
+      </button>
     </section>
   );
 }

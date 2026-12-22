@@ -42,7 +42,9 @@ All calls need `Authorization: Bearer <APP_PASSCODE>`.
 | `GET /api/health` | Checks the passcode and the database |
 | `GET /api/sessions?since=<cursor>` | Sessions changed since the cursor |
 | `PUT /api/sessions` `{"sessions":[…]}` | Saves sessions (newer `updatedAt` wins) |
-| `DELETE /api/sessions` | Deletes all workouts |
+| `DELETE /api/sessions` | Deletes all workouts (not the plan) |
+| `GET /api/program` | The edited plan (`updatedAt` 0 = never edited) |
+| `PUT /api/program` `{"program":…, "updatedAt":…}` | Saves the plan if newer |
 
 Tables: `workout_sessions` (one row per day + workout) and `set_logs` (one row per set).
 
@@ -69,18 +71,22 @@ The GitHub Pages copy still works too:
 - With cloud sync on, it's also in Neon, so a new phone just connects and downloads everything.
 - Without sync, data stays on that one phone: use **Settings → Export backup** now and then.
 
-## Editing the program
+## Editing the plan
 
-Everything about the plan lives in [`src/data/program.json`](src/data/program.json):
+In the app: **Settings → Edit plan**, or **Edit this workout** at the bottom of any workout.
 
-- `schedule`: which workout runs on each weekday (`mon` … `sun`).
-- `workouts.<id>.exercises`: `{ id, name, sets, reps, rest, repsNote? }`
-  - `rest` is in seconds and drives the rest timer.
-  - `id` links an exercise's history across days. Keep it the same when you rename an exercise.
-- `workouts.<id>.warmup` / `cooldown`: `{ minutes, items: [...] }` checklists.
-- A workout with `"type": "rest"` shows the rest-day screen with its `suggestions`.
+- **Week** tab: choose which workout (or rest) is on each day.
+- One tab per workout: rename it, and add, remove, reorder or rename exercises; change sets,
+  reps and rest time; edit the warm-up and cool-down steps. **+ New** adds a workout.
+- Nothing changes until you tap **Save**. **Reset to the original plan** is on the Week tab.
+- Logged workouts are never touched. A renamed exercise keeps its history; an exercise you add
+  with the same name as one on another day shares that history.
+- With cloud sync on, the plan is stored in Neon (`app_program` table) and syncs to every device;
+  the most recent save wins.
 
-Commit the change to `main` and the phone app picks it up the next time it's opened online.
+The built-in starting plan is [`src/data/program.json`](src/data/program.json)
+(`schedule`, `workouts.<id>.exercises` with `{ id, name, sets, reps, rest }`, `warmup`/`cooldown`
+checklists, and `"type": "rest"` days with `suggestions`).
 
 ## Run it locally
 
@@ -95,4 +101,4 @@ npm test           # API tests against an in-memory Postgres (no Neon needed)
 To run the API locally against Neon, copy `.env.example` to `.env.local`, fill it in and use
 `npx vercel dev`.
 
-Data is stored under the `localStorage` keys `wt.sessions.v1` (logs), `wt.timer.v1` and `wt.settings.v1`; sync state is in `wt.sync.v1`.
+Data is stored under the `localStorage` keys `wt.sessions.v1` (logs), `wt.timer.v1` and `wt.settings.v1`; sync state is in `wt.sync.v1`; an edited plan in `wt.program.v1`.

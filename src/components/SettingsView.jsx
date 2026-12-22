@@ -14,7 +14,7 @@ function Toggle({ label, desc, checked, onChange }) {
   );
 }
 
-export default function SettingsView({ settings, setSettings, sessions, setSessions, cloud }) {
+export default function SettingsView({ settings, setSettings, sessions, setSessions, cloud, onEditPlan, planIsCustom }) {
   const fileRef = useRef(null);
   const [message, setMessage] = useState('');
   const [armDelete, setArmDelete] = useState(false);
@@ -96,6 +96,18 @@ export default function SettingsView({ settings, setSettings, sessions, setSessi
         )}
       </div>
 
+      <h2 className="section-title">Training plan</h2>
+      <div className="card stack">
+        <p className="muted small">
+          Change exercises, sets, reps, rest times, warm-ups and which workout is on which day.
+          {planIsCustom ? ' You’re using your own edited plan.' : ''}
+          {cloud.enabled ? ' Changes sync to your other devices.' : ''}
+        </p>
+        <button type="button" className="btn btn-primary" onClick={onEditPlan}>
+          Edit plan
+        </button>
+      </div>
+
       <h2 className="section-title">Cloud sync</h2>
       <CloudSync cloud={cloud} />
 
@@ -144,9 +156,6 @@ export default function SettingsView({ settings, setSettings, sessions, setSessi
         {message && <p className="notice">{message}</p>}
       </div>
 
-      <p className="muted small center">
-        Edit exercises in <code>src/data/program.json</code>.
-      </p>
     </section>
   );
 }

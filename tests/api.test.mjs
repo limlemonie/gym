@@ -105,3 +105,20 @@ test('answers CORS preflight without a passcode', async () => {
   assert.equal(res.statusCode, 204);
   assert.equal(res.headers['access-control-allow-origin'], '*');
 });
+
+test('program: empty, save, newer wins, older ignored', async () => {
+  const { default: program } = await import('../api/program.js');
+  const get = () => call(program);
+  const put = (p, updatedAt) => call(program, { method: 'PUT', body: { program: p, updatedAt } });
+  const plan = (name) => ({ name, schedule: { mon: 'push' }, workouts: { push: { name: 'Push', exercises: [] } } });
+
+  assert.deepEqual((await get()).body, { program: null, updatedAt: 0 });
+  assert.deepEqual((await put(plan('A'), 100)).body, { saved: true });
+  assert.deepEqual((await put(plan('Old'), 50)).body, { saved: false });
+  assert.deepEqual((await put(plan('B'), 200)).body, { saved: true });
+  const res = await get();
+  assert.equal(res.body.program.name, 'B');
+  assert.equal(res.body.updatedAt, 200);
+  assert.equal((await put('nope', 300)).statusCode, 400);
+  assert.equal((await call(program, { passcode: 'x' })).statusCode, 401);
+});
