@@ -12,9 +12,11 @@ export default function RestDay({ workout, program, today, onEdit }) {
         <div className="rest-icon">
           <Mascot size={72} mood="sleepy" />
         </div>
-        <h2>Rest &amp; recover</h2>
+        <h2>{workout.name && workout.name !== 'Rest' ? workout.name : 'Rest & recover'}</h2>
         <p className="muted">
-          Muscle is built while you recover. Keep moving lightly today – no lifting.
+          {workout.name && workout.name !== 'Rest'
+            ? 'No lifting today – get moving and enjoy it.'
+            : 'Muscle is built while you recover. Keep moving lightly today – no lifting.'}
         </p>
       </div>
 

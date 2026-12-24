@@ -90,7 +90,7 @@ export default function App() {
               {tab === 'workout' && workout?.type !== 'rest' ? ` · ${greeting(new Date())}` : ''}
             </p>
             <h1>
-              {tab === 'workout' && (workout?.type === 'rest' ? 'Rest day' : `${workout?.name ?? 'Workout'} day`)}
+              {tab === 'workout' && (workout?.type === 'rest' && (!workout.name || workout.name === 'Rest') ? 'Rest day' : `${workout?.name ?? 'Workout'} day`)}
               {tab === 'progress' && 'Progress'}
               {tab === 'settings' && 'Settings'}
             </h1>

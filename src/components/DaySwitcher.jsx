@@ -15,7 +15,7 @@ export default function DaySwitcher({ program, selected, today, onSelect }) {
             onClick={() => onSelect(key)}
           >
             <span className="day-chip-day">{DAY_LABELS[key]}</span>
-            <span className="day-chip-name">{w?.type === 'rest' ? 'Rest' : w?.name.split(' ')[0]}</span>
+            <span className="day-chip-name">{(w?.name || 'Rest').split(/[\s/]+/)[0]}</span>
             {key === today && <span className="today-dot" aria-label="today" />}
           </button>
         );

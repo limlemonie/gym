@@ -1,6 +1,6 @@
 # PPL Workout Tracker
 
-A mobile-first, offline-capable workout tracker for a 6-day Push / Pull / Legs program.
+A mobile-first, offline-capable workout tracker. Built-in plan: Upper body, Lower body, Mobility, and Walk / Run days.
 React + Vite. Data is saved on your phone first (works offline) and synced to a
 **Neon Postgres** database through a small API on **Vercel**, protected by your own passcode.
 
